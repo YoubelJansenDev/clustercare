@@ -1,0 +1,12 @@
+DROP TABLE IF EXISTS payment_proofs;
+DROP TABLE IF EXISTS renovation_invoice_items;
+DROP TABLE IF EXISTS renovation_invoices;
+DROP TABLE IF EXISTS renovation_fee_catalog;
+DROP TABLE IF EXISTS ticket_attachments;
+DROP TABLE IF EXISTS ticket_status_logs;
+DROP TABLE IF EXISTS tickets;
+DROP TABLE IF EXISTS units;
+DROP TABLE IF EXISTS password_reset_tokens;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS departments;
+DROP TABLE IF EXISTS clusters;
