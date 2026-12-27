@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/clustercare/backend/internal/config"
 	"github.com/clustercare/backend/internal/security"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/joho/godotenv"
 )
 
 // cmd/seed inserts initial master data (clusters, departments, renovation fee catalog)
@@ -20,7 +20,7 @@ func main() {
 	if strings.EqualFold(appEnv, "production") {
 		panic("cmd/seed DILARANG dijalankan pada lingkungan produksi (Security #18)")
 	}
-	_ = godotenv.Load()
+	_ = config.LoadDotEnv(".env")
 	if strings.EqualFold(strings.TrimSpace(os.Getenv("APP_ENV")), "production") {
 		panic("cmd/seed DILARANG dijalankan pada lingkungan produksi (Security #18)")
 	}

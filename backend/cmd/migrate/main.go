@@ -9,14 +9,14 @@ import (
 	"strings"
 	"time"
 
+	"github.com/clustercare/backend/internal/config"
 	"github.com/clustercare/backend/migrations"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/joho/godotenv"
 )
 
 func main() {
 	if !strings.EqualFold(os.Getenv("APP_ENV"), "production") {
-		_ = godotenv.Load()
+		_ = config.LoadDotEnv(".env")
 	}
 
 	dbURL := strings.TrimSpace(os.Getenv("DATABASE_URL"))

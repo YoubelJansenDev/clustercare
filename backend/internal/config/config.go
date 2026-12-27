@@ -6,8 +6,6 @@ import (
 	"os"
 	"strconv"
 	"strings"
-
-	"github.com/joho/godotenv"
 )
 
 // Config holds validated server configuration loaded from environment variables.
@@ -53,7 +51,7 @@ func Load() (*Config, error) {
 	}
 
 	if !strings.EqualFold(appEnv, "production") {
-		_ = godotenv.Load()
+		_ = LoadDotEnv(".env")
 		if envFromDot := strings.TrimSpace(os.Getenv("APP_ENV")); envFromDot != "" {
 			appEnv = envFromDot
 		}
